@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowingIO Android SDK 能力全景</title>
+<style>
+  :root {
+    --ivory:  #FAF9F5;
+    --paper:  #FFFFFF;
+    --slate:  #141413;
+    --clay:   #D97757;
+    --clay-d: #B85C3E;
+    --oat:    #E3DACC;
+    --olive:  #788C5D;
+    --olive-l:#a8b895;
+    --g100:   #F0EEE6;
+    --g200:   #E6E3DA;
+    --g300:   #D1CFC5;
+    --g500:   #87867F;
+    --g700:   #3D3D3A;
+    --serif:  ui-serif, Georgia, "Times New Roman", Times, serif;
+    --sans:   system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono:   ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --red:    #c0392b;
+    --green:  #27ae60;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--slate);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px 140px; }
+
+  /* ── masthead ─────────────────────────── */
+  header.masthead {
+    padding: 80px 0 56px;
+    border-bottom: 1.5px solid var(--g300);
+    margin-bottom: 12px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--g500);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px; height: 1.5px;
+    background: var(--clay);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(38px, 5.4vw, 62px);
+    line-height: 1.06;
+    letter-spacing: -0.018em;
+    margin: 0 0 8px;
+    max-width: 18ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .intro {
+    font-size: 16.5px;
+    color: var(--g700);
+    margin: 22px 0 0;
+    max-width: 640px;
+  }
+  .intro a { color: var(--clay); text-decoration-color: var(--oat); text-underline-offset: 3px; }
+  .intro a:hover { text-decoration-color: var(--clay); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    align-items: end;
+  }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  /* hero figure */
+  .hero-fig {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: end;
+  }
+  @media (max-width: 880px) { .hero-fig { max-width: 400px; margin-top: 28px; } }
+  .hero-fig .pane {
+    border-radius: 10px;
+    border: 1.5px solid var(--g300);
+    background: var(--paper);
+    padding: 14px;
+    aspect-ratio: 4/5;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+  }
+  .hero-fig .pane.auto {
+    transform: rotate(-2.5deg) translateY(6px);
+    background: var(--g100);
+  }
+  .hero-fig .pane.manual {
+    transform: rotate(1.5deg);
+    border-color: var(--slate);
+    box-shadow: 0 12px 32px rgba(20,20,19,.10);
+  }
+  .hero-fig .tag {
+    position: absolute;
+    top: -10px; left: 12px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ivory);
+    padding: 2px 7px;
+    border: 1.5px solid var(--g300);
+    border-radius: 6px;
+    color: var(--g500);
+  }
+  .hero-fig .pane.manual .tag { border-color: var(--slate); color: var(--slate); }
+  .hero-fig .l { height: 6px; border-radius: 3px; background: var(--g300); }
+  .hero-fig .l.w90 { width: 90%; } .hero-fig .l.w75 { width: 75%; }
+  .hero-fig .l.w60 { width: 60%; } .hero-fig .l.w82 { width: 82%; }
+  .hero-fig .l.w70 { width: 70%; } .hero-fig .l.w50 { width: 50%; }
+  .hero-fig .pane.manual .l { background: var(--g200); }
+  .hero-fig .pane.manual .blk {
+    border-radius: 5px;
+    flex: 1;
+    background: linear-gradient(135deg, var(--oat), #ECE1CF);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-fig .pane.manual .blk::after {
+    content: "";
+    position: absolute;
+    left: 18%; right: 18%; top: 28%;
+    height: 40%;
+    border: 2px solid var(--clay);
+    border-radius: 50%;
+    opacity: .7;
+  }
+  .hero-fig .pane.manual .row {
+    display: flex; gap: 6px; align-items: flex-end;
+  }
+  .hero-fig .pane.manual .bar { flex: 1; border-radius: 3px 3px 0 0; }
+  .hero-fig .pane.manual .bar.b1 { height: 14px; background: var(--olive); }
+  .hero-fig .pane.manual .bar.b2 { height: 26px; background: var(--clay); }
+  .hero-fig .pane.manual .bar.b3 { height: 18px; background: var(--oat); }
+  .hero-fig .pane.manual .bar.b4 { height: 30px; background: var(--slate); }
+
+  /* ── toc pills ────────────────────────── */
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 26px 0 0;
+  }
+  nav.toc a {
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--g300);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--g700);
+    background: var(--paper);
+    transition: border-color 120ms, color 120ms, background 120ms;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  nav.toc a .n {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+  }
+  nav.toc a:hover { border-color: var(--slate); color: var(--slate); }
+  nav.toc a:hover .n { color: var(--clay); }
+
+  /* ── section ──────────────────────────── */
+  section {
+    margin-top: 72px;
+    scroll-margin-top: 28px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+  .sec-head .idx {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--clay);
+    font-weight: 600;
+    width: 34px;
+    flex-shrink: 0;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 27px;
+    margin: 0;
+    letter-spacing: -0.012em;
+  }
+  .sec-head .count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    background: var(--g100);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .sec-intro {
+    font-size: 14.5px;
+    color: var(--g700);
+    max-width: 700px;
+    margin: 0 0 24px 50px;
+  }
+  @media (max-width: 640px) { .sec-intro { margin-left: 0; } }
+
+  /* ── cards ────────────────────────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+    gap: 20px;
+    margin-left: 50px;
+  }
+  @media (max-width: 640px) { .grid { margin-left: 0; } }
+
+  a.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1.5px solid var(--g300);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    overflow: hidden;
+  }
+  a.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(20, 20, 19, 0.10);
+    border-color: var(--slate);
+  }
+  .thumb {
+    height: 132px;
+    background: var(--g100);
+    border-bottom: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: background 150ms ease;
+  }
+  a.card:hover .thumb { background: var(--oat); }
+  .thumb svg { width: 100%; height: 100%; overflow: visible; }
+  .thumb svg .st { stroke: var(--g500); fill: none; stroke-width: 2.5; }
+  .thumb svg .fl { fill: var(--g300); }
+  .thumb svg .cl { fill: var(--clay); }
+  .thumb svg .ol { fill: var(--olive); }
+  .thumb svg .oa { fill: var(--oat); stroke: var(--g500); stroke-width: 2.5; }
+  .thumb svg .sl { fill: var(--slate); }
+  .thumb svg .wh { fill: var(--paper); stroke: var(--g500); stroke-width: 2.5; }
+  .thumb svg .ln { stroke: var(--g500); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .thumb svg .lc { stroke: var(--clay); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .thumb svg .da { stroke-dasharray: 4 4; }
+  a.card:hover .thumb svg .fl { fill: var(--g500); }
+  a.card:hover .thumb svg .oa { fill: var(--paper); }
+
+  .body { padding: 18px 20px 16px; display: flex; flex-direction: column; flex: 1; }
+  .title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.22;
+    color: var(--slate);
+    margin-bottom: 7px;
+    letter-spacing: -0.008em;
+  }
+  .desc {
+    font-size: 13.5px;
+    color: var(--g700);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .file {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    border-top: 1px solid var(--g100);
+    padding-top: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .file .arrow { transition: transform 150ms ease; color: var(--g300); }
+  a.card:hover .file { color: var(--clay); }
+  a.card:hover .file .arrow { transform: translateX(3px); color: var(--clay); }
+
+  /* ── detail cards (expanded) ────────── */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+    gap: 20px;
+    margin-left: 50px;
+  }
+  @media (max-width: 640px) { .detail-grid { margin-left: 0; } }
+  .detail-card {
+    background: var(--paper);
+    border: 1.5px solid var(--g300);
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  }
+  .detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(20,20,19,.08);
+    border-color: var(--slate);
+  }
+  .detail-card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--slate);
+  }
+  .detail-card ul {
+    margin: 0; padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--g700);
+    line-height: 1.7;
+  }
+  .detail-card ul li { margin-bottom: 4px; }
+  .detail-card .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+  .badge.can { background: #e8f5e9; color: var(--green); }
+  .badge.cant { background: #fce4e4; color: var(--red); }
+  .badge.auto { background: #e3f2fd; color: #1565c0; }
+  .badge.manual { background: #fff3e0; color: #e65100; }
+
+  /* ── code blocks ────────────────────── */
+  .code-block {
+    background: var(--slate);
+    color: #e8e6e0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 12px 0 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code-block .kw { color: var(--clay); }
+  .code-block .str { color: var(--olive-l); }
+  .code-block .cm { color: var(--g500); }
+
+  /* ── table ──────────────────────────── */
+  .tbl-wrap {
+    margin-left: 50px;
+    overflow-x: auto;
+  }
+  @media (max-width: 640px) { .tbl-wrap { margin-left: 0; } }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--paper);
+    border: 1.5px solid var(--g300);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  thead { background: var(--g100); }
+  th {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--g500);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1.5px solid var(--g300);
+  }
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--g200);
+    color: var(--g700);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--g100);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--clay-d);
+  }
+  .yes { color: var(--green); font-weight: 600; }
+  .no  { color: var(--red); font-weight: 600; }
+
+  /* ── boundary box ────────────────────── */
+  .boundary-box {
+    margin: 32px 50px;
+    border: 2px solid var(--g300);
+    border-radius: 14px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  @media (max-width: 640px) { .boundary-box { margin: 32px 0; } }
+  .boundary-box .bb-head {
+    display: flex;
+    gap: 16px;
+    padding: 20px 24px 0;
+  }
+  .boundary-box .bb-col {
+    flex: 1;
+    padding: 0 24px 20px;
+  }
+  .boundary-box .bb-col h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 16px;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--g200);
+  }
+  .boundary-box .bb-col ul {
+    margin: 0; padding-left: 16px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--g700);
+  }
+  .boundary-box .bb-col ul li { margin-bottom: 2px; }
+  .boundary-box .bb-divider {
+    width: 1.5px;
+    background: var(--g300);
+    margin: 20px 0;
+  }
+  @media (max-width: 640px) {
+    .boundary-box .bb-head { flex-direction: column; }
+    .boundary-box .bb-divider { width: 100%; height: 1.5px; margin: 0; }
+  }
+
+  /* ── summary strip ──────────────────── */
+  .summary-strip {
+    margin: 40px 50px 0;
+    background: var(--slate);
+    border-radius: 14px;
+    padding: 28px 32px;
+    color: var(--paper);
+  }
+  @media (max-width: 640px) { .summary-strip { margin: 40px 0 0; } }
+  .summary-strip p {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 800px;
+  }
+  .summary-strip em { color: var(--clay); font-style: italic; }
+
+  /* ── footer ───────────────────────────── */
+  footer {
+    margin-top: 100px;
+    border-top: 1.5px solid var(--g300);
+    padding-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--g500);
+  }
+  footer .k { font-family: var(--serif); font-style: italic; color: var(--g700); font-size: 15px; }
+  footer a { color: var(--clay); text-decoration-color: var(--oat); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ═══════════════════ MASTHEAD ═══════════════════ -->
+  <header class="masthead">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">SDK 能力分析文档</div>
+        <h1>GrowingIO Android SDK <em>能力全景</em></h1>
+        <p class="intro">
+          一份关于 GrowingIO Android SDK 4.0 的能力梳理：自动埋点能做到什么地步、主动埋点覆盖哪些场景、有哪些硬限制。
+          基于 <a href="https://growingio.github.io/growingio-sdk-docs/docs/android" target="_blank">官方文档</a> 整理。
+        </p>
+        <nav class="toc">
+          <a href="#overview"><span class="n">01</span> 能做 / 不能做</a>
+          <a href="#autotrack"><span class="n">02</span> 自动埋点</a>
+          <a href="#manual"><span class="n">03</span> 主动埋点</a>
+          <a href="#modules"><span class="n">04</span> 功能模块</a>
+          <a href="#config"><span class="n">05</span> 关键配置</a>
+          <a href="#summary"><span class="n">06</span> 一句话总结</a>
+        </nav>
+      </div>
+      <div class="hero-fig" aria-hidden="true">
+        <div class="pane auto">
+          <span class="tag">自动埋点</span>
+          <span class="l w90"></span><span class="l w75"></span><span class="l w82"></span>
+          <span class="l w60"></span><span class="l w90"></span><span class="l w70"></span>
+          <span class="l w82"></span><span class="l w50"></span><span class="l w75"></span>
+          <span class="l w90"></span><span class="l w60"></span>
+        </div>
+        <div class="pane manual">
+          <span class="tag">主动埋点</span>
+          <span class="l w60"></span>
+          <span class="blk"></span>
+          <span class="row"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span><span class="bar b4"></span></span>
+          <span class="l w75"></span><span class="l w50"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ 01 能做 / 不能做 ═══════════════════ -->
+  <section id="overview">
+    <div class="sec-head"><span class="idx">01</span><h2>能做啥 / 不能做啥</h2><span class="count">全景</span></div>
+    <p class="sec-intro">GrowingIO SDK 是一个「无埋点 + 代码埋点」双模式的数据采集框架。以下列出它能覆盖和覆盖不了的能力边界。</p>
+
+    <div class="boundary-box">
+      <div class="bb-head">
+        <div class="bb-col">
+          <h3><span class="badge can">&#10003; 能做的</span></h3>
+          <ul>
+            <li>自动采集页面浏览、点击事件</li>
+            <li>匿名设备 ID + 登录用户 ID + ID-Mapping</li>
+            <li>自定义事件 + 丰富属性（字符串、列表、JSON）</li>
+            <li>用户画像属性设置</li>
+            <li>全局静态/动态通用属性（自动附加到所有事件）</li>
+            <li>事件计时器（start/pause/resume/end 自动算时长）</li>
+            <li>Hybrid 原生 + H5 数据打通</li>
+            <li>Jetpack Compose 页面/点击/圈选</li>
+            <li>Fragment 页面事件采集</li>
+            <li>可视化圈选（不发版定义埋点）</li>
+            <li>View 曝光事件监控</li>
+            <li>APM 性能监控与错误分析</li>
+            <li>A/B 实验分组</li>
+            <li>广告归因（激活事件 + DeepLink）</li>
+            <li>Flutter MethodChannel 桥接</li>
+            <li>数据加密上报（Snappy + XOR）</li>
+          </ul>
+        </div>
+        <div class="bb-divider"></div>
+        <div class="bb-col">
+          <h3><span class="badge cant">&#10007; 不能做的 / 有限制的</span></h3>
+          <ul>
+            <li>不能自动采集所有页面（v4.0 起需手动声明或配 XML）</li>
+            <li>不能自动采集业务语义事件（下单/支付/注册成功）</li>
+            <li>不能自动采集 EditText 输入内容（隐私保护）</li>
+            <li>不能获取 IMEI（Android 10+，需 OAID 模块替代）</li>
+            <li>不能跨进程自动同步数据（需手动配置）</li>
+            <li>上报有延迟（默认 15 秒批量，最多 100 条/批；可调间隔，或调用 <code>flushEvents()</code> 强制立即上报）</li>
+            <li>蜂窝流量有上限（默认 10MB/天，WiFi 不限）</li>
+            <li>未发送数据本地最多保留 7 天（v4.3.0+ 可通过 <code>setDataValidityPeriod</code> 调整）</li>
+            <li>通用属性内存存储，App 重启需重新设置</li>
+            <li>漏斗分析不在客户端完成（SDK 采集单个事件，漏斗归因在 GrowingIO 平台侧配置）</li>
+            <li>客户端 SDK 无法自动采集服务端事件；但 GrowingIO 提供独立的<a href="https://growingio.github.io/growingio-sdk-docs/docs/server/Java%20SDK" target="_blank" style="color:var(--clay)">服务端 Java SDK</a>，支持自定义事件、用户属性、维度表上报，可覆盖发货/退款/审核等后端场景</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 02 自动埋点 ═══════════════════ -->
+  <section id="autotrack">
+    <div class="sec-head"><span class="idx">02</span><h2>自动埋点能做到什么地步</h2><span class="count">5 项</span></div>
+    <p class="sec-intro">自动埋点是 GrowingIO 的核心卖点。SDK 通过字节码插桩自动拦截 UI 交互事件，但也存在明确的边界。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>事件类型</th>
+            <th>说明</th>
+            <th>自动化程度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CLICK（点击）</strong></td>
+            <td>所有 View 的 click 事件，SDK 字节码插桩自动拦截</td>
+            <td><span class="badge auto">全自动</span></td>
+          </tr>
+          <tr>
+            <td><strong>PAGE（页面）</strong></td>
+            <td>Activity / Fragment 访问，v4.0 起需手动声明 <code>autotrackPage()</code> 或配 XML 规则</td>
+            <td><span class="badge manual">半自动</span></td>
+          </tr>
+          <tr>
+            <td><strong>IMP（曝光）</strong></td>
+            <td>View 出现在屏幕上，需手动注册 <code>trackViewImpression()</code>，触发自动</td>
+            <td><span class="badge manual">注册手动 / 触发自动</span></td>
+          </tr>
+          <tr>
+            <td><strong>Hybrid</strong></td>
+            <td>WebView 内页面和点击事件，自动注入 JS Bridge</td>
+            <td><span class="badge auto">全自动</span></td>
+          </tr>
+          <tr>
+            <td><strong>Compose UI</strong></td>
+            <td>Jetpack Compose 的页面/点击/圈选，需引入 Compose 模块</td>
+            <td><span class="badge manual">需引入模块</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="boundary-box" style="margin-top: 32px;">
+      <div class="bb-head">
+        <div class="bb-col">
+          <h3><span class="badge can">自动埋点覆盖范围</span></h3>
+          <ul>
+            <li>&#10003; View 点击事件 — 全自动，零代码</li>
+            <li>&#10003; Page 事件 — 半自动（需声明页面或配 XML 规则）</li>
+            <li>&#10003; WebView 内事件 — 自动注入 Bridge</li>
+            <li>&#10003; 曝光事件 — 需注册但触发自动</li>
+            <li>&#10003; Compose UI — 引入模块后自动</li>
+          </ul>
+        </div>
+        <div class="bb-divider"></div>
+        <div class="bb-col">
+          <h3><span class="badge cant">自动埋点覆盖不了的</span></h3>
+          <ul>
+            <li>&#10007; 业务事件（下单 / 支付 / 注册成功等）</li>
+            <li>&#10007; 事件携带的业务属性（商品ID / 金额 / 渠道）</li>
+            <li>&#10007; 跨页面行为链路漏斗（SDK 采集单个事件，漏斗归因在平台侧配置）</li>
+            <li>&#10007; 服务端事件（需用 GrowingIO 服务端 SDK 单独接入）</li>
+            <li>&#10007; 时间维度（用户看了多久 / 操作耗时）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top: 32px;">
+      <a class="card" href="#config">
+        <div class="thumb"><svg viewBox="0 0 120 80">
+          <rect class="wh" x="14" y="14" width="92" height="52" rx="6"/>
+          <line class="ln" x1="24" y1="30" x2="56" y2="30"/>
+          <line class="lc" x1="24" y1="40" x2="48" y2="40"/>
+          <line class="ln" x1="24" y1="50" x2="52" y2="50"/>
+          <circle class="cl" cx="90" cy="34" r="8"/>
+          <line class="ln" x1="86" y1="34" x2="94" y2="34" style="stroke:var(--paper);stroke-width:2.5"/>
+          <line class="ln" x1="90" y1="30" x2="90" y2="38" style="stroke:var(--paper);stroke-width:2.5"/>
+        </svg></div>
+        <div class="body">
+          <div class="title">自动埋点关键配置</div>
+          <div class="desc"><code>setAutotrack</code>、<code>setPageRuleXml</code>、<code>setImpressionScale</code> 等核心配置项一览。</div>
+          <div class="file"><span>跳转查看配置表 →</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <div class="detail-card">
+        <h3>页面采集规则 XML 示例</h3>
+        <div class="code-block"><span class="cm">&lt;!-- res/xml/growingio_page.xml --&gt;</span>
+&lt;page-rules&gt;
+  <span class="cm">&lt;!-- 显式页面路径，优先级最高 --&gt;</span>
+  &lt;page-list&gt;
+    &lt;page path=<span class="str">"com.app/.MainActivity"</span>
+          alias=<span class="str">"首页"</span> /&gt;
+  &lt;/page-list&gt;
+  <span class="cm">&lt;!-- 正则匹配，优先级次之 --&gt;</span>
+  &lt;page-match&gt;
+    &lt;page pattern=<span class="str">".*Activity$"</span> /&gt;
+  &lt;/page-match&gt;
+&lt;/page-rules&gt;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 03 主动埋点 ═══════════════════ -->
+  <section id="manual">
+    <div class="sec-head"><span class="idx">03</span><h2>主动埋点：各场景怎么搞</h2><span class="count">7 场景</span></div>
+    <p class="sec-intro">自动埋点解决「谁在哪个页面点了什么」，主动埋点解决「用户做了什么业务动作、带什么业务参数」。以下覆盖最常见的主动埋点场景。</p>
+
+    <div class="detail-grid">
+      <!-- 场景 1 -->
+      <div class="detail-card">
+        <h3>场景 1：自定义业务事件</h3>
+        <p class="desc">下单、支付、注册成功等有业务语义的事件，必须手动埋点。</p>
+        <div class="code-block"><span class="cm">// 简单事件</span>
+GrowingAutotracker.get()
+  .<span class="kw">trackCustomEvent</span>(<span class="str">"purchase_success"</span>);
+
+<span class="cm">// 带属性的事件</span>
+Map&lt;String, String&gt; attrs = <span class="kw">new</span> HashMap&lt;&gt;();
+attrs.put(<span class="str">"product_id"</span>, <span class="str">"SKU_123"</span>);
+attrs.put(<span class="str">"amount"</span>, <span class="str">"99.00"</span>);
+attrs.put(<span class="str">"channel"</span>, <span class="str">"wechat_pay"</span>);
+GrowingAutotracker.get()
+  .<span class="kw">trackCustomEvent</span>(<span class="str">"purchase_success"</span>, attrs);
+
+<span class="cm">// AttributesBuilder（支持 List/Set 等复杂类型）</span>
+AttributesBuilder builder = <span class="kw">new</span> AttributesBuilder();
+builder.addAttribute(<span class="str">"tags"</span>,
+  Arrays.asList(<span class="str">"hot"</span>, <span class="str">"new"</span>));
+GrowingAutotracker.get()
+  .<span class="kw">trackCustomEvent</span>(<span class="str">"product_view"</span>,
+    builder.build());</div>
+      </div>
+
+      <!-- 场景 2 -->
+      <div class="detail-card">
+        <h3>场景 2：用户登录 / 登出</h3>
+        <p class="desc">关联设备行为与真实用户身份，支持 ID-Mapping 多身份体系。</p>
+        <div class="code-block"><span class="cm">// 登录后设置用户 ID</span>
+GrowingAutotracker.get()
+  .<span class="kw">setLoginUserId</span>(<span class="str">"user_123"</span>);
+
+<span class="cm">// ID-Mapping 多身份（如手机号）</span>
+GrowingAutotracker.get()
+  .<span class="kw">setLoginUserId</span>(<span class="str">"13800138000"</span>, <span class="str">"phone"</span>);
+
+<span class="cm">// 登出时清除</span>
+GrowingAutotracker.get()
+  .<span class="kw">cleanLoginUserId</span>();</div>
+      </div>
+
+      <!-- 场景 3 -->
+      <div class="detail-card">
+        <h3>场景 3：用户属性设置</h3>
+        <p class="desc">设置用户画像标签，用于平台侧的用户分群和留存分析。</p>
+        <div class="code-block">Map&lt;String, String&gt; attrs = <span class="kw">new</span> HashMap&lt;&gt;();
+attrs.put(<span class="str">"vip_level"</span>, <span class="str">"3"</span>);
+attrs.put(<span class="str">"city"</span>, <span class="str">"Shanghai"</span>);
+attrs.put(<span class="str">"register_date"</span>, <span class="str">"2024-01-15"</span>);
+GrowingAutotracker.get()
+  .<span class="kw">setLoginUserAttributes</span>(attrs);</div>
+      </div>
+
+      <!-- 场景 4 -->
+      <div class="detail-card">
+        <h3>场景 4：全局通用属性</h3>
+        <p class="desc">自动附加到所有事件上的属性，分静态（每次启动设置）和动态（实时回调生成）两种。</p>
+        <div class="code-block"><span class="cm">// 静态通用属性 — 每次启动设置</span>
+Map&lt;String, String&gt; props = <span class="kw">new</span> HashMap&lt;&gt;();
+props.put(<span class="str">"app_version"</span>, <span class="str">"2.1.0"</span>);
+props.put(<span class="str">"ab_group"</span>, <span class="str">"control"</span>);
+GrowingAutotracker.get()
+  .<span class="kw">setGeneralProps</span>(props);
+
+<span class="cm">// 动态通用属性 — 每次上报时实时生成</span>
+GrowingAutotracker.get()
+  .<span class="kw">setDynamicGeneralPropsGenerator</span>(() -&gt; {
+    Map&lt;String, String&gt; m = <span class="kw">new</span> HashMap&lt;&gt;();
+    m.put(<span class="str">"ts"</span>, String.valueOf(
+      System.currentTimeMillis()));
+    <span class="kw">return</span> m;
+  });</div>
+      </div>
+
+      <!-- 场景 5 -->
+      <div class="detail-card">
+        <h3>场景 5：事件计时器</h3>
+        <p class="desc">视频观看时长、阅读时长等需要精确计时的场景，SDK 自动扣除后台时间。</p>
+        <div class="code-block"><span class="cm">// 开始计时</span>
+String timerId = GrowingAutotracker.get()
+  .<span class="kw">trackTimerStart</span>(<span class="str">"video_watch"</span>);
+
+<span class="cm">// 可选：手动暂停 / 恢复</span>
+GrowingAutotracker.get().<span class="kw">trackTimerPause</span>(timerId);
+GrowingAutotracker.get().<span class="kw">trackTimerResume</span>(timerId);
+
+<span class="cm">// 结束计时，自动上报 event_duration</span>
+Map&lt;String, String&gt; a = <span class="kw">new</span> HashMap&lt;&gt;();
+a.put(<span class="str">"video_id"</span>, <span class="str">"V_001"</span>);
+GrowingAutotracker.get()
+  .<span class="kw">trackTimerEnd</span>(timerId, a);
+<span class="cm">// → 上报事件含 event_duration（秒，自动算）</span></div>
+      </div>
+
+      <!-- 场景 6 -->
+      <div class="detail-card">
+        <h3>场景 6：View 曝光事件</h3>
+        <p class="desc">Banner 展示、广告曝光等需要监控元素是否出现在屏幕上的场景。</p>
+        <div class="code-block"><span class="cm">// 注册后自动触发</span>
+GrowingAutotracker.get()
+  .<span class="kw">trackViewImpression</span>(bannerView,
+    <span class="str">"banner_exposed"</span>);
+
+<span class="cm">// 带属性</span>
+Map&lt;String, String&gt; a = <span class="kw">new</span> HashMap&lt;&gt;();
+a.put(<span class="str">"banner_id"</span>, <span class="str">"B_001"</span>);
+GrowingAutotracker.get()
+  .<span class="kw">trackViewImpression</span>(bannerView,
+    <span class="str">"banner_exposed"</span>, a);
+
+<span class="cm">// 停止监控</span>
+GrowingAutotracker.get()
+  .<span class="kw">stopTrackViewImpression</span>(bannerView);</div>
+      </div>
+
+      <!-- 场景 7 -->
+      <div class="detail-card">
+        <h3>场景 7：Hybrid WebView</h3>
+        <p class="desc">自动埋点 SDK 默认自动注入 JS Bridge，无需手动操作。埋点 SDK 需手动注入。</p>
+        <div class="code-block"><span class="cm">// 自动埋点 SDK → 默认自动注入，无需代码</span>
+<span class="cm">// 埋点 SDK → 需手动注入：</span>
+GrowingAutotracker.get()
+  .<span class="kw">bridgeWebView</span>(webview);
+
+<span class="cm">// 配合配置可自动注入所有内嵌 WebView</span>
+<span class="cm">// setAutoJsSdkInject(true)  // v4.3.2+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 04 功能模块 ═══════════════════ -->
+  <section id="modules">
+    <div class="sec-head"><span class="idx">04</span><h2>功能模块</h2><span class="count">17 模块</span></div>
+    <p class="sec-intro">SDK 采用模块化架构，核心模块默认集成，扩展模块按需引入。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>模块</th><th>说明</th><th>集成方式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Database</strong></td><td>SQLite 数据存储</td><td>默认内置</td></tr>
+          <tr><td><strong>OkHttp / URLConnection</strong></td><td>网络请求（二选一）</td><td>默认内置</td></tr>
+          <tr><td><strong>Protobuf / JSON</strong></td><td>数据序列化格式（二选一）</td><td>Protobuf 默认，JSON 需引入</td></tr>
+          <tr><td><strong>Circler</strong></td><td>可视化圈选，不发版定义埋点</td><td>自动埋点 SDK 默认</td></tr>
+          <tr><td><strong>Hybrid</strong></td><td>H5 + 原生数据打通</td><td>自动埋点 SDK 默认</td></tr>
+          <tr><td><strong>Debugger</strong></td><td>Mobile Debugger 数据校验</td><td>默认集成</td></tr>
+          <tr><td><strong>Encoder</strong></td><td>Snappy 压缩 + XOR 加密上报</td><td>按需引入</td></tr>
+          <tr><td><strong>OAID</strong></td><td>Android 10+ 设备标识（替代 IMEI）</td><td>按需引入</td></tr>
+          <tr><td><strong>Compose</strong></td><td>Jetpack Compose UI 支持</td><td>按需引入</td></tr>
+          <tr><td><strong>Ads</strong></td><td>激活事件 + DeepLink 归因</td><td>按需引入</td></tr>
+          <tr><td><strong>APM</strong></td><td>应用性能监控与错误分析</td><td>按需引入</td></tr>
+          <tr><td><strong>A/B Testing</strong></td><td>实验分组验证功能版本</td><td>按需引入</td></tr>
+          <tr><td><strong>Flutter</strong></td><td>MethodChannel 桥接 Flutter SDK</td><td>按需引入</td></tr>
+          <tr><td><strong>Data Adapter</strong></td><td>第三方 SDK 数据转发迁移</td><td>按需引入</td></tr>
+          <tr><td><strong>Platform</strong></td><td>区分系统类型（如 HarmonyOS）</td><td>按需引入</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 05 关键配置 ═══════════════════ -->
+  <section id="config">
+    <div class="sec-head"><span class="idx">05</span><h2>关键配置项</h2><span class="count">速查</span></div>
+    <p class="sec-intro">初始化时传入 <code>AutotrackConfiguration</code> 对象，以下为核心配置项速查表。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>配置项</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>accountId</code></td><td>String</td><td>必填</td><td>项目 ID</td></tr>
+          <tr><td><code>urlScheme</code></td><td>String</td><td>必填</td><td>应用 URLScheme</td></tr>
+          <tr><td><code>setDataSourceId</code></td><td>String</td><td>必填</td><td>数据源 ID</td></tr>
+          <tr><td><code>setAutotrack</code></td><td>boolean</td><td>true</td><td>自动埋点总开关，关闭后页面/点击/曝光/圈选全停</td></tr>
+          <tr><td><code>setPageRuleXml</code></td><td>int</td><td>—</td><td>XML 配置自动页面采集规则（v4.2.0+）</td></tr>
+          <tr><td><code>setImpressionScale</code></td><td>float</td><td>0</td><td>曝光比例阈值 [0-1]，0=一露头就触发</td></tr>
+          <tr><td><code>setWebViewBridgeEnabled</code></td><td>boolean</td><td>true</td><td>是否自动采集 WebView 数据</td></tr>
+          <tr><td><code>setCustomEventWithPath</code></td><td>boolean</td><td>false</td><td>自定义事件是否附带页面路径</td></tr>
+          <tr><td><code>setAutoJsSdkInject</code></td><td>boolean</td><td>false</td><td>是否自动注入 Web JS SDK 到所有 WebView</td></tr>
+          <tr><td><code>setDataUploadInterval</code></td><td>int</td><td>15</td><td>上报间隔（秒），最多 100 条/批</td></tr>
+          <tr><td><code>setSessionInterval</code></td><td>int</td><td>30</td><td>后台超过此秒数算新 Session</td></tr>
+          <tr><td><code>setCellularDataLimit</code></td><td>int</td><td>10</td><td>每日蜂窝流量上限（MB）</td></tr>
+          <tr><td><code>setDataValidityPeriod</code></td><td>int</td><td>7</td><td>未发送数据本地保留天数（v4.3.0+）</td></tr>
+          <tr><td><code>enableFragmentTag</code></td><td>boolean</td><td>false</td><td>Fragment 用 tag（而非 id）做路径标识</td></tr>
+          <tr><td><code>setIdMappingEnabled</code></td><td>boolean</td><td>false</td><td>启用 ID-Mapping 多身份关联</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 06 一句话总结 ═══════════════════ -->
+  <section id="summary">
+    <div class="sec-head"><span class="idx">06</span><h2>一句话总结</h2></div>
+    <div class="summary-strip">
+      <p><em>自动埋点</em>解决「谁在哪个页面点了什么」，<em>主动埋点</em>解决「用户做了什么业务动作、带什么业务参数」。两者配合才能构成完整的数据分析链路 —— 自动埋点兜底覆盖率，主动埋点保证业务语义准确。</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <span class="k">GrowingIO Android SDK 能力全景</span>
+    <span>数据来源：<a href="https://growingio.github.io/growingio-sdk-docs/docs/android" target="_blank">GrowingIO 官方文档</a> &nbsp;|&nbsp; 2026-05</span>
+  </footer>
+
+</div>
+</body>
+</html>
